@@ -2,15 +2,24 @@ import React, { useEffect, useState } from "react";
 
 const TechnicalRadarChart = () => {
   const skills: { name: string; value: number }[] = [
-    { name: "기술 이해도", value: 85 },
-    { name: "시스템 설계", value: 78 },
-    { name: "데이터 관리", value: 82 },
-    { name: "알고리즘 설계", value: 75 },
-    { name: "하드웨어 지식", value: 70 },
+    { name: "Front-End", value: 85 },
+    { name: "Back-End", value: 78 },
+    { name: "DevOps", value: 82 },
+    { name: "AI/ML", value: 75 },
+    { name: "AI 활용 능력", value: 70 },
+  ];
+  
+  const details = [
+    { name: "Front-End", description: "React, Next.js 기반의 복잡한 UI/UX 개발 경험이 풍부하며, CSS/SCSS 및 Tailwind CSS를 활용한 반응형 웹 디자인에 능숙합니다." },
+    { name: "Back-End", description: "Node.js와 Express를 활용한 RESTful API 설계 및 개발 경험이 있으며, Firebase, MongoDB 등의 데이터베이스를 다룰 수 있습니다." },
+    { name: "DevOps", description: "AWS 기반의 서버리스 아키텍처(Lambda, API Gateway)를 이해하며, CI/CD 파이프라인 구축 경험을 통해 배포 자동화를 효율적으로 관리합니다." },
+    { name: "AI/ML", description: "Python 기반의 머신러닝 모델 학습 및 배포 경험이 있으며, TensorFlow와 PyTorch를 활용한 딥러닝 프로젝트에 참여했습니다." },
+    { name: "AI 활용 능력", description: "ChatGPT, Midjourney 등 최신 AI 도구를 업무 생산성 향상에 적극적으로 활용하며, AI 기술 동향을 꾸준히 학습하고 있습니다." }
   ];
 
   const [animationProgress, setAnimationProgress] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [showDetails, setShowDetails] = useState<boolean>(false);
 
   useEffect(() => {
     let frame = 0;
@@ -24,11 +33,11 @@ const TechnicalRadarChart = () => {
       }
     }, intervalTime);
     return () => clearInterval(interval);
-  }, []); // 의존성 배열을 빈 배열로 설정하여 한 번만 실행
+  }, []);
 
-  const svgSize = 800;
+  const svgSize = 500;
   const center = svgSize / 2;
-  const radarChartRadius = 250;
+  const radarChartRadius = 200;
   const labelOffset = 30;
 
   const createRadarPath = (values: number[]): string => {
@@ -104,29 +113,8 @@ const TechnicalRadarChart = () => {
   return (
     <div className="bg-white flex items-center justify-center">
       <div className="bg-white rounded-3xl py-8 px-8 md:px-16 lg:px-24 w-full">
-        <div className="text-center mb-0">
-          <div className="w-16 h-16 bg-[#F0F7FF] rounded-full flex items-center justify-center mx-auto mb-2">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#62A0F1"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-1">기술 역량 프로파일</h1>
-          <p className="text-gray-500 text-xl font-bold max-w-2xl mx-auto leading-relaxed">
-            개발 기술과 시스템에 대한 깊은 이해를 바탕으로 한 기술적 전문성을 보여주는 프로파일입니다.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-24 items-start">
+          {/* 왼쪽 컨테이너: 레이더 차트 */}
           <div
             className={`flex justify-center transition-transform duration-300 ease-in-out ${
               isHovered ? "scale-105" : "scale-100"
@@ -180,7 +168,28 @@ const TechnicalRadarChart = () => {
             </div>
           </div>
 
-          <div className="flex flex-col">
+          {/* 오른쪽 컨테이너: 헤더, 막대 차트, 더보기 버튼 */}
+          <div className="flex flex-col mt-4">
+            {/* '기술 역량 프로파일' 헤더를 막대 차트 위에 배치 */}
+            <div className="flex flex-col items-center justify-center mb-10">
+              <div className="w-16 h-16 bg-[#F0F7FF] rounded-full flex items-center justify-center mb-4">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#62A0F1"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h1 className="text-3xl font-bold text-gray-800">기술 역량 프로파일</h1>
+            </div>
+            
             <div className="space-y-6">
               {skills.map((skill, index) => (
                 <div key={index} className="flex items-center gap-6">
@@ -209,13 +218,37 @@ const TechnicalRadarChart = () => {
                 </div>
               ))}
             </div>
-            <div className="mt-8 self-end">
+            
+            <div 
+              className="mt-8 self-end relative"
+              onMouseEnter={() => setShowDetails(true)}
+              onMouseLeave={() => setShowDetails(false)}
+            >
               <button className="px-6 py-2 rounded-full font-bold text-white bg-blue-500 hover:bg-blue-600 transition-colors">
                 더보기
               </button>
+              
+              {showDetails && (
+                <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 translate-y-full w-[600px] p-8 bg-white rounded-lg shadow-lg border border-gray-200 transition-opacity duration-300 opacity-100">
+                  <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">기술 역량 상세</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {details.map((item, index) => (
+                      <div key={index} className="bg-gray-50 p-4 rounded-md border border-gray-100">
+                        <p className="font-bold text-lg text-gray-700 mb-1">{item.name}</p>
+                        <p className="text-sm text-gray-600">{item.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
+        
+        {/* 이 <p> 태그는 SkillsSection에서 관리됩니다. */}
+        <p className="text-gray-500 text-lg leading-relaxed text-center mt-12 max-2xl mx-auto">
+          개발 기술과 시스템에 대한 깊은 이해를 바탕으로 한 기술적 전문성을 보여주는 프로파일입니다.
+        </p>
       </div>
     </div>
   );

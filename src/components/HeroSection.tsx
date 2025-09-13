@@ -4,12 +4,13 @@ import React, { useEffect, useState } from 'react';
 interface HeroSectionProps {}
 
 const typingTexts = [
-  "아이디어를 현실로 바꾸는 기술/서비스 기획자",
-  "Sollicitudin tempor"
+  "아이디어를 현실로 바꾸는 \n기술/서비스 기획자 Sollicitudin tempor",
+  "기술 구현을 넘어, 티머니와의 성공적인 연계로 사업화 역량을 입증했습니다.",
+  "창업과 기술 개발 경험을 통해, 복잡한 문제를 가장 효율적으로 해결합니다."
 ];
 
 const HeroSection: React.FC<HeroSectionProps> = () => {
-  const [displayed, setDisplayed] = useState(["", ""]);
+  const [displayed, setDisplayed] = useState<string[]>(typingTexts.map(() => ""));
   const [line, setLine] = useState(0);
   const [char, setChar] = useState(0);
 
@@ -26,8 +27,11 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
         }, 60);
         return () => clearTimeout(timeout);
       } else {
-        setLine((l) => l + 1);
-        setChar(0);
+        const lineTimeout = setTimeout(() => {
+          setLine((l) => l + 1);
+          setChar(0);
+        }, 1000); // 1초 지연 후 다음 줄 시작
+        return () => clearTimeout(lineTimeout);
       }
     }
   }, [char, line]);
@@ -39,22 +43,28 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
       <div className="absolute right-32 top-56 w-72 h-40 bg-[#D2E7D3] opacity-40 rounded-xl z-0" /> */}
 
       {/* 기존 내용 */}
-      <div className="container mx-auto px-8 flex items-center justify-between relative z-10">
+      <div className="container mx-auto px-13 flex items-center justify-between relative z-10">
         {/* Left Content */}
-        <div className="flex-1 max-w-lg">
-          <h1 className="text-5xl md:text-6xl font-light text-gray-800 leading-tight mb-8">
+        <div className="flex-1 max-full">
+          <h1 className="text-5xl md:text-6xl font-light text-gray-800 leading-tight mb-10 whitespace-pre-wrap">
             {displayed[0]}
-            <br />
-            <span className="text-gray-700">{displayed[1]}</span>
-            <span className="animate-pulse">|</span>
+            {line === 0 && char < typingTexts[0].length && (
+              <span className="animate-pulse">|</span>
+            )}
           </h1>
           
           <div className="space-y-4 text-gray-600">
             <p className="text-lg">
-              Feugiat in fermentum posuere urna nec tincidunt praesent.
+              {displayed[1]}
+              {line === 1 && char < typingTexts[1].length && (
+                <span className="animate-pulse">|</span>
+              )}
             </p>
             <p className="text-lg">
-              Porttitor rhoncus dolor purus non enim praesent elementum facilisis.
+              {displayed[2]}
+              {line === 2 && char < typingTexts[2].length && (
+                <span className="animate-pulse">|</span>
+              )}
             </p>
           </div>
         </div>

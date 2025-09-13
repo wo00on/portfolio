@@ -27,7 +27,7 @@ const ProjectsSection: FC = () => {
   return (
     <section className="bg-white">
       {/* 첫 번째 섹션 (왼쪽 이미지 / 오른쪽 텍스트) */}
-      <div className="relative py-50 overflow-hidden">
+      <div className="relative py-24 overflow-hidden"> {/* py-50을 py-24로 수정 */}
         <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
           {/* 왼쪽 이미지 */}
           <div className="relative md:col-span-1 w-full h-[450px] max-w-3xl aspect-[4/3] mx-auto overflow-hidden bg-white shadow-xl flex items-center justify-center">
@@ -63,7 +63,7 @@ const ProjectsSection: FC = () => {
       </div>
 
       {/* 두 번째 섹션 (오른쪽 이미지 / 왼쪽 텍스트) */}
-      <div className="relative py-50 overflow-hidden">
+      <div className="relative py-24 overflow-hidden"> {/* py-50을 py-24로 수정 */}
         <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
           {/* 왼쪽 텍스트 */}
           <div className="md:col-span-2">
